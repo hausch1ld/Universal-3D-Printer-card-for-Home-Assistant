@@ -127,6 +127,16 @@ const TRANSLATIONS = {
     large_bar: "Große Buttonleiste", large_hint: "Bis zu vier Buttons. Der große Wert ist ein Sensor; die zweite Entität wird klein angezeigt und öffnet sich beim Anklicken.", large_button: "Großer Button", remove_button: "Button entfernen", icon: "Icon", main_value: "Großer Wert (Sensor)", main_unit: "Einheit großer Wert", secondary_entity: "Kleine / anklickbare Entität", secondary_label: "Label kleiner Wert", secondary_unit: "Einheit kleiner Wert", add_button: "Button hinzufügen",
     small_bar: "Kleine Buttonleiste", small_hint: "Button-Entitäten werden gedrückt, Switches und Lights umgeschaltet. Im Kompaktmodus stehen sie vertikal über dem Druckerbild.", small_button: "Kleiner Button", action_entity: "Button, Switch oder Light", button_layout: "Anordnung von Icon und Label", icon_position: "Iconposition", icon_above: "Icon über Label", icon_left: "Icon links vom Label", hide_icon: "Icon ausblenden",
     header: "Kopfbereich", clear: "Leeren", target: "Ziel", toggle_camera: "Zwischen Drucker und Kamera wechseln", are_you_sure: "Bist du sicher?"
+  },
+  it: {
+    general: "Generale", filaments: "Filamenti", title: "Titolo", subtitle: "Sottotitolo", design: "Aspetto", normal: "Normale", compact: "Compatto", status_entity: "Entità di stato",
+    multi_filament: "Filamenti", title_alignment: "Allineamento del titolo", left: "Sinistra", center: "Centro", right: "Destra", background_image: "Percorso dell'immagine di sfondo", background_color: "Colore di sfondo", use_gradient: "Usa sfumatura di colore",
+    upload_image: "Carica o scegli un'immagine", spool: "Bobina", remove_spool: "Rimuovi bobina", label: "Etichetta", spool_entity: "Entità della bobina", static_spool_image: "Percorso dell'immagine fissa della bobina", add_spool: "Aggiungi bobina",
+    printer: "Stampante 3D", printer_image: "Percorso dell'immagine della stampante", model_entity: "Entità dell'immagine del modello", model_image: "Percorso dell'immagine fissa del modello", model_size: "Dimensione dell'immagine del modello", model_position: "Posizione verticale del modello", camera: "Telecamera", camera_rotation: "Rotazione della telecamera (gradi)", camera_zoom: "Zoom della telecamera", camera_mirror: "Specchia la telecamera", mirror_none: "Non specchiare", mirror_horizontal: "Orizzontale", mirror_vertical: "Verticale", camera_controls: "Controlli della telecamera", controls_native: "Nativo", controls_adaptive: "Adattivo", controls_disabled: "Disattivato", camera_play: "Avvia la telecamera", camera_pause: "Metti in pausa la telecamera", camera_mute: "Disattiva l'audio della telecamera", camera_unmute: "Attiva l'audio della telecamera", camera_volume: "Volume della telecamera", camera_fullscreen: "Telecamera a schermo intero", height: "Altezza in pixel", compact_height_hint: "Nell'aspetto compatto questa altezza viene ridotta automaticamente del 30%.",
+    progress: "Barra di avanzamento e informazioni", progress_tab: "Avanzamento", large_tab: "Pulsanti grandi", small_tab: "Pulsanti piccoli", filename: "Nome del file", progress_entity: "Avanzamento", progress_color: "Colore della barra di avanzamento", info: "Info", info_entity: "Entità", add_info: "Aggiungi info", remove_info: "Rimuovi info",
+    large_bar: "Barra dei pulsanti grande", large_hint: "Fino a quattro pulsanti. Il valore grande è un sensore; la seconda entità è mostrata sotto e si apre al clic.", large_button: "Pulsante grande", remove_button: "Rimuovi pulsante", icon: "Icona", main_value: "Valore grande (sensore)", main_unit: "Unità del valore grande", secondary_entity: "Entità piccola / cliccabile", secondary_label: "Etichetta del valore piccolo", secondary_unit: "Unità del valore piccolo", add_button: "Aggiungi pulsante",
+    small_bar: "Barra dei pulsanti piccola", small_hint: "Le entità button vengono premute; switch e luci vengono accesi o spenti. Nell'aspetto compatto stanno in verticale sopra l'immagine della stampante.", small_button: "Pulsante piccolo", action_entity: "Pulsante, interruttore o luce", button_layout: "Disposizione di icona ed etichetta", icon_position: "Posizione dell'icona", icon_above: "Icona sopra l'etichetta", icon_left: "Icona a sinistra dell'etichetta", hide_icon: "Nascondi icona",
+    header: "Intestazione", clear: "Cancella", target: "Obiettivo", toggle_camera: "Passa tra stampante e telecamera", are_you_sure: "Sei sicuro?"
   }
 };
 
@@ -235,14 +245,14 @@ class ThreeDPrinterCard extends HTMLElement {
     const labels = c.detail_labels || {};
     const infos = [];
     if (c.layer_current_entity || c.layer_total_entity) infos.push({
-      label: labels.layer || (this._hass?.locale?.language?.toLowerCase().startsWith("de") ? "Schicht" : "Layer"),
+      label: labels.layer || this._t("info_layer"),
       entity: c.layer_current_entity,
       secondary_entity: c.layer_total_entity,
       separator: " / "
     });
-    if (c.elapsed_time_entity) infos.push({ label: labels.elapsed || (this._hass?.locale?.language?.toLowerCase().startsWith("de") ? "Vergangen" : "Elapsed"), entity: c.elapsed_time_entity, format: "time" });
-    if (c.remaining_time_entity) infos.push({ label: labels.remaining || (this._hass?.locale?.language?.toLowerCase().startsWith("de") ? "Verbleibend" : "Remaining"), entity: c.remaining_time_entity, format: "time" });
-    if (c.estimated_end_entity || c.total_time_entity) infos.push({ label: labels.estimated_end || (this._hass?.locale?.language?.toLowerCase().startsWith("de") ? "Ende" : "Estimated end"), entity: c.estimated_end_entity || c.total_time_entity, format: "end" });
+    if (c.elapsed_time_entity) infos.push({ label: labels.elapsed || this._t("info_elapsed"), entity: c.elapsed_time_entity, format: "time" });
+    if (c.remaining_time_entity) infos.push({ label: labels.remaining || this._t("info_remaining"), entity: c.remaining_time_entity, format: "time" });
+    if (c.estimated_end_entity || c.total_time_entity) infos.push({ label: labels.estimated_end || this._t("info_estimated_end"), entity: c.estimated_end_entity || c.total_time_entity, format: "end" });
     return infos.slice(0, 4);
   }
 
@@ -1069,6 +1079,7 @@ Object.assign(TRANSLATIONS.en, {
   add_widget: "Add Widget", widget: "Widget", buttons: "Buttons", infos: "Information", enabled: "Enabled", move_up: "Move up", move_down: "Move down", drag: "Drag to reorder", remove_widget: "Remove widget", duplicate: "Duplicate widget",
   show_filaments: "Show Filaments", show_controls: "Show Controls", use_effect: "Use effect", effect_entity: "Model progress entity (%)", effect_hint: "Reveals the model from bottom to top. Missing progress shows the full model.",
   slider: "Slider", slider_entity: "Controllable entity", slider_hint: "Select a number or input_number entity. Range and step follow its attributes.", format: "Value format", format_default: "Home Assistant default", format_time: "Duration (h:mm:ss)", format_end: "Date and time", secondary_info: "Second entity (optional)", separator: "Separator", start_view: "Start view", view_printer: "Printer / model", view_camera: "Live camera", style: "Button style", no_widgets: "No widgets yet. Add your first widget above.", unknown_widget: "Unsupported widget type", service_error: "Could not set the value. Please try again.", entity_unavailable: "Entity unavailable", editor_note: "Each widget fills one row. Expand to configure; drag the handle to reorder.", optional: "Optional", legacy_action: "Custom YAML action preserved. Selecting an entity replaces it.",
+  info_layer: "Layer", info_elapsed: "Elapsed", info_remaining: "Remaining", info_estimated_end: "Estimated end",
 });
 Object.assign(TRANSLATIONS.de, {
   separate_entities: "Separate Entitäten", single_entity: "Einzelne Entität", filament_color: "Filament-Farbe", filament_type: "Filament-Typ",
@@ -1076,6 +1087,15 @@ Object.assign(TRANSLATIONS.de, {
   add_widget: "Widget hinzufügen", widget: "Widget", buttons: "Buttons", infos: "Infos", enabled: "Aktiviert", move_up: "Nach oben", move_down: "Nach unten", drag: "Zum Sortieren ziehen", remove_widget: "Widget entfernen", duplicate: "Widget duplizieren",
   show_filaments: "Filamente anzeigen", show_controls: "Controls anzeigen", use_effect: "Effekt verwenden", effect_entity: "Modell-Fortschrittsentität (%)", effect_hint: "Deckt das Modell von unten nach oben auf. Ohne verfügbaren Fortschritt bleibt das Modell vollständig sichtbar.",
   slider: "Slider", slider_entity: "Steuerbare Entität", slider_hint: "Wähle eine number- oder input_number-Entität. Grenzen und Schrittweite werden aus der Entität übernommen.", format: "Wertformat", format_default: "Home-Assistant-Standard", format_time: "Dauer (h:mm:ss)", format_end: "Datum und Uhrzeit", secondary_info: "Zweite Entität (optional)", separator: "Trennzeichen", start_view: "Startansicht", view_printer: "Drucker / Modell", view_camera: "Live-Kamera", style: "Button-Stil", no_widgets: "Noch keine Widgets. Füge oben dein erstes Widget hinzu.", unknown_widget: "Unbekannter Widget-Typ", service_error: "Wert konnte nicht gesetzt werden. Bitte erneut versuchen.", entity_unavailable: "Entität nicht verfügbar", editor_note: "Jedes Widget belegt eine Reihe. Zum Konfigurieren aufklappen; am Griff die Reihenfolge ändern.", optional: "Optional", legacy_action: "Eigene YAML-Aktion erhalten. Die Auswahl einer Entität ersetzt sie.",
+  info_layer: "Schicht", info_elapsed: "Vergangen", info_remaining: "Verbleibend", info_estimated_end: "Ende",
+});
+Object.assign(TRANSLATIONS.it, {
+  separate_entities: "Entità separate", single_entity: "Entità unica", filament_color: "Colore del filamento", filament_type: "Tipo di filamento",
+  add_slider: "Aggiungi cursore", remove_slider: "Rimuovi cursore", slider_color: "Colore del cursore", slider_subtitle: "Sottotitolo", slider_subtitle_hint: "Usa {value} per il valore attuale, o lascia vuoto per nascondere il sottotitolo.", unknown_value: "Sconosciuto", slider_position: "Posizione del cursore", slider_bottom: "In basso", slider_right: "A destra", slider_right_hint: "Con la posizione a destra è possibile un solo cursore per riga. Rimuovi gli altri cursori per scegliere questa disposizione.", line_break: "A capo",
+  add_widget: "Aggiungi widget", widget: "Widget", buttons: "Pulsanti", infos: "Informazioni", enabled: "Attivo", move_up: "Sposta su", move_down: "Sposta giù", drag: "Trascina per riordinare", remove_widget: "Rimuovi widget", duplicate: "Duplica widget",
+  show_filaments: "Mostra filamenti", show_controls: "Mostra controlli", use_effect: "Usa effetto", effect_entity: "Entità di avanzamento del modello (%)", effect_hint: "Mostra il modello dal basso verso l'alto. Senza avanzamento il modello resta visibile per intero.",
+  slider: "Cursore", slider_entity: "Entità da controllare", slider_hint: "Scegli un'entità number o input_number. Intervallo e passo seguono i suoi attributi.", format: "Formato del valore", format_default: "Predefinito di Home Assistant", format_time: "Durata (h:mm:ss)", format_end: "Data e ora", secondary_info: "Seconda entità (facoltativa)", separator: "Separatore", start_view: "Vista iniziale", view_printer: "Stampante / modello", view_camera: "Telecamera dal vivo", style: "Stile dei pulsanti", no_widgets: "Ancora nessun widget. Aggiungi il primo qui sopra.", unknown_widget: "Tipo di widget non supportato", service_error: "Impossibile impostare il valore. Riprova.", entity_unavailable: "Entità non disponibile", editor_note: "Ogni widget occupa una riga. Espandilo per configurarlo; trascina la maniglia per cambiare l'ordine.", optional: "Facoltativo", legacy_action: "Azione YAML personalizzata mantenuta. Scegliere un'entità la sostituisce.",
+  info_layer: "Strato", info_elapsed: "Trascorso", info_remaining: "Rimanente", info_estimated_end: "Fine prevista",
 });
 
 const WIDGET_TYPES = ["filaments", "printer", "progress", "infos", "buttons", "slider"];

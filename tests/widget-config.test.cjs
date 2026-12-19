@@ -26,10 +26,15 @@ test("filament colors accept safe hex and RGB formats only", () => {
   for (const input of ['unknown', 'unavailable', null, '', 'red', 'url(https://example.com)', '#fff"/><script>', [-1, 0, 0], [300, 0, 0], [null, 0, 0], { r: 1 }]) assert.equal(context.parseColor(input), '', String(input));
 });
 
-test("every literal UI text key has both English and German translations", () => {
+test("every literal UI text key has English, German and Italian translations", () => {
   for (const match of source.matchAll(/\._t\("([a-z_]+)"\)/g)) {
-    for (const language of ['en', 'de']) assert.ok(context.translations[language][match[1]], `${language}: ${match[1]}`);
+    for (const language of ['en', 'de', 'it']) assert.ok(context.translations[language][match[1]], `${language}: ${match[1]}`);
   }
+});
+
+test("German and Italian translate every English key", () => {
+  const english = Object.keys(context.translations.en).sort();
+  for (const language of ['de', 'it']) assert.deepEqual(Object.keys(context.translations[language]).sort(), english, language);
 });
 
 test("split filament settings survive legacy migration and mode changes", () => {

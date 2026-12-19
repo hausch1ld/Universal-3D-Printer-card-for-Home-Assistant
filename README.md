@@ -26,7 +26,7 @@
 - **Small action buttons:** configure up to five `button`, `switch` or `light` controls per row. Place icons above or beside labels, or hide icons. Embedded printer controls are icon-only.
 - **Tile-style sliders:** control `number` and `input_number` entities using their own limits, step and units. Place up to three sliders beneath their labels in a row, or one slider to the right of its text/icon. Customize the icon, color and subtitle, including a live `{value}` placeholder.
 - **Images and backgrounds:** enter paths or use Home Assistant's image upload/media picker. Set printer and filament background colors, images and optional gradients.
-- **Theme and language support:** responsive layouts follow light, dark and custom themes. English is the default; German follows Home Assistant's language setting. Numeric values respect Home Assistant's locale and entity display precision.
+- **Theme and language support:** responsive layouts follow light, dark and custom themes. English is the default; German and Italian follow Home Assistant's language setting. Numeric values respect Home Assistant's locale and entity display precision.
 - **Backward compatibility:** existing configurations are automatically adapted to widgets while preserving settings and assets. Advanced configuration remains available in YAML.
 
 ## Latest Update
@@ -163,6 +163,6 @@ The new format uses an ordered `widgets` list. Each widget has a unique, stable 
 
 The Lovelace type remains `custom:three-d-printer-card`; `custom:3d-printer-card` is not valid. The filename remains `3d-printer-card.js`.
 
-The editor defaults to English and uses German when Home Assistant's language starts with `de`. User-defined labels are not translated. Numeric formatting respects Home Assistant's locale and entity precision. The outer card follows the active card background in light and dark themes.
+The editor defaults to English and uses German or Italian when Home Assistant's language starts with `de` or `it`. User-defined labels are not translated. Numeric formatting respects Home Assistant's locale and entity precision. The outer card follows the active card background in light and dark themes.
 
 Tested with [hass-anycubic](https://github.com/Nino6689/hass-anycubic) by [@Nino6689](https://github.com/Nino6689), but designed for any integration exposing suitable entities.
