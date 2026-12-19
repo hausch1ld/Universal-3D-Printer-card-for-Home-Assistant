@@ -74,7 +74,7 @@ HACS should register the resource automatically. Otherwise, open **Settings → 
 
 This is a frontend card, not a backend integration: nothing belongs in `custom_components`. Avoid an extra nested `www` directory, and do not load both HACS and manual copies at the same time.
 
-When updating, replace the file and reload. If an old version remains cached, add or update a version suffix on the existing resource URL, for example `?v=0.9.0-beta.6`, and reload again. Do not add a duplicate resource.
+When updating, replace the file and reload. If an old version remains cached, add or update a version suffix on the existing resource URL, for example `?v=0.9.1`, and reload again. Do not add a duplicate resource.
 
 ### 2. Add and arrange widgets
 

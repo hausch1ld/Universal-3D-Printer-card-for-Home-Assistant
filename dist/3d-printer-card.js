@@ -2,7 +2,7 @@
  * Dependency-free Web Component
  */
 
-const CARD_VERSION = "0.9.0-beta.6";
+const CARD_VERSION = "0.9.1";
 
 // Only validated numeric colors reach SVG attributes; entity states are not CSS.
 function filamentColor(value) {
